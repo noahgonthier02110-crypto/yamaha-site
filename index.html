@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yamaha Store — Revs Your Heart | Motos, Musique, Audio & Marine</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts : Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            yamaha: {
+              blue: '#003399',
+              racing: '#0B3D91',
+              light: '#1E56C5',
+              carbon: '#111827',
+              dark: '#0A0F1A',
+              silver: '#9CA3AF',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #111827;
+    }
+
+    /* Effet de survol sportif pour les cartes produits */
+    .product-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(0, 51, 153, 0.16);
+      border-color: rgba(11, 61, 145, 0.35);
+    }
+
+    /* Transition du tiroir panier */
+    .drawer-transition {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Masquer scrollbar horizontale sur mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Motif subtil de grille racing sur le hero */
+    .racing-grid {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { transform: translate(-50%, 20px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-in {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yamaha-blue selection:text-white">
+
+  <!-- Bandeau supérieur -->
+  <div class="bg-yamaha-dark text-white/90 text-xs py-2 px-4 text-center font-medium border-b border-white/10">
+    <span>🏁 Livraison offerte dès <strong>250 €</strong> d'achat sur les accessoires, l'audio et les instruments • Paiement 4x sans frais</span>
+  </div>
+
+  <!-- Barre de navigation fixe -->
+  <header class="sticky top-0 z-40 bg-yamaha-carbon/95 backdrop-blur-md text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Logo stylisé Yamaha Store -->
+        <a href="#" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-10 h-10 rounded-full bg-yamaha-blue border border-white/20 flex items-center justify-center shadow-lg shadow-yamaha-blue/40 group-hover:bg-yamaha-light transition-colors">
+            <!-- Icône Diapasons stylisée SVG -->
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 3v18M12 12l7.5-4.5M12 12l-7.5-4.5" />
+              <circle cx="12" cy="12" r="9.5" stroke-opacity="0.6" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-black text-xl tracking-[0.14em] uppercase">Yamaha</span>
+            <span class="text-[10px] font-semibold tracking-[0.32em] text-yamaha-silver uppercase mt-0.5">Store Officiel</span>
+          </div>
+        </a>
+
+        <!-- Liens de navigation (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80">
+          <a href="#catalogue" class="hover:text-white transition-colors">Catalogue</a>
+          <a href="#univers" class="hover:text-white transition-colors">Univers</a>
+          <a href="#apropos" class="hover:text-white transition-colors">À propos</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Recherche temps réel & Panier -->
+        <div class="flex items-center gap-3 flex-1 justify-end max-w-md">
+          <div class="relative w-full max-w-[260px] hidden sm:block">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Rechercher MT-07, piano, casque..."
+              class="w-full pl-10 pr-4 py-2 text-sm bg-white/10 border border-white/15 rounded-full text-white placeholder:text-gray-400 focus:outline-none focus:bg-white/15 focus:border-blue-400 transition-all"
+            />
+          </div>
+
+          <button
+            id="openCartBtn"
+            class="relative flex items-center gap-2 bg-yamaha-blue hover:bg-yamaha-light text-white px-4 py-2.5 rounded-full text-sm font-semibold transition-all shadow-md shadow-yamaha-blue/30 shrink-0"
+            aria-label="Ouvrir le panier"
+          >
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Panier</span>
+            <span id="cartCountBadge" class="bg-white text-yamaha-blue text-xs font-extrabold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-white/10 text-white" aria-label="Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de recherche Mobile -->
+      <div class="pb-3 sm:hidden">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="searchInputMobile"
+            placeholder="Rechercher un produit Yamaha..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-white/10 border border-white/15 rounded-full text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-yamaha-dark border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#catalogue" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10 mobile-nav-link">Catalogue</a>
+      <a href="#univers" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10 mobile-nav-link">Univers</a>
+      <a href="#apropos" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10 mobile-nav-link">À propos</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10 mobile-nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Section Hero dynamique -->
+  <section class="relative bg-yamaha-carbon text-white overflow-hidden racing-grid">
+    <!-- Dégradé bleu racing radial -->
+    <div class="absolute -top-32 -right-32 w-[560px] h-[560px] bg-yamaha-blue/35 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-24 w-[420px] h-[420px] bg-yamaha-racing/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Contenu texte -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold tracking-[0.2em] uppercase text-blue-300">
+            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+            Revs Your Heart
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
+            La performance qui fait vibrer chaque <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-gray-300">passion</span>.
+          </h1>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            Des motos Hyper Naked aux pianos numériques de concert, en passant par l'audio Hi-Fi et la propulsion marine : explorez l'excellence technologique Yamaha.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalogue" class="inline-flex items-center gap-2.5 bg-yamaha-blue hover:bg-yamaha-light text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-yamaha-blue/40">
+              <span>Découvrir le catalogue</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#univers" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-medium px-6 py-3.5 rounded-full transition-colors">
+              <span>Nos 3 univers</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-md">
+            <div>
+              <p class="text-2xl font-extrabold text-white">12</p>
+              <p class="text-xs text-gray-400">Produits phares</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-white">2 ans</p>
+              <p class="text-xs text-gray-400">Garantie Yamaha</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-white">24/48h</p>
+              <p class="text-xs text-gray-400">Expédition rapide</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visuel Hero -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-lg lg:max-w-none">
+            <div class="absolute -inset-3 bg-gradient-to-tr from-yamaha-blue/50 to-transparent rounded-3xl blur-lg"></div>
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/11] bg-yamaha-dark">
+              <img
+                src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80"
+                alt="Moto sportive Yamaha"
+                onerror="this.src='https://placehold.co/960x660/0B3D91/FFFFFF?text=YAMAHA+RACING'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-yamaha-carbon/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4 bg-yamaha-carbon/85 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-blue-400">Nouveauté 2026</span>
+                  <p class="text-white font-bold text-base">Yamaha MT-07 Pure</p>
+                </div>
+                <button onclick="openProductModal(1)" class="bg-white text-yamaha-carbon hover:bg-blue-50 text-xs font-bold px-4 py-2 rounded-full transition-colors shrink-0">
+                  Voir la fiche
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Catalogue Interactif -->
+  <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    <!-- En-tête -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-yamaha-blue text-xs font-extrabold uppercase tracking-[0.2em]">Boutique en ligne</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-yamaha-carbon mt-1">Catalogue Yamaha</h2>
+      </div>
+
+      <!-- Tri -->
+      <div class="flex items-center gap-3 self-start md:self-auto">
+        <label for="sortSelect" class="text-sm font-medium text-gray-600 whitespace-nowrap">Trier par :</label>
+        <select
+          id="sortSelect"
+          class="bg-white border border-gray-200 text-yamaha-carbon text-sm font-medium rounded-full px-4 py-2.5 focus:outline-none focus:border-yamaha-blue focus:ring-2 focus:ring-yamaha-blue/15 cursor-pointer"
+        >
+          <option value="popular">Populaire</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filtres par catégories -->
+    <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+      <!-- Généré par JS -->
+    </div>
+
+    <!-- Compteur de résultats -->
+    <div class="flex items-center justify-between mb-6 text-sm text-gray-600">
+      <p><span id="resultsCount" class="font-bold text-yamaha-carbon">12</span> produits affichés</p>
+      <button id="resetFiltersBtn" class="hidden text-yamaha-blue hover:underline font-semibold">
+        Réinitialiser les filtres
+      </button>
+    </div>
+
+    <!-- Grille produits -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Généré par JS -->
+    </div>
+
+    <!-- État vide -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 bg-white rounded-3xl border border-gray-200">
+      <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4 text-gray-400">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-xl font-bold text-yamaha-carbon mb-2">Aucun produit trouvé</h3>
+      <p class="text-gray-500 text-sm mb-6">Essayez un autre mot-clé ou sélectionnez une autre catégorie.</p>
+      <button onclick="resetAllFilters()" class="bg-yamaha-blue text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-yamaha-light transition-colors">
+        Afficher tout le catalogue
+      </button>
+    </div>
+  </main>
+
+  <!-- Section Les 3 piliers de Yamaha -->
+  <section id="univers" class="bg-yamaha-carbon text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-blue-400 text-xs font-extrabold uppercase tracking-[0.22em]">Notre ADN</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-2 mb-4">Les 3 piliers de l'univers Yamaha</h2>
+        <p class="text-gray-400 text-sm sm:text-base">Une expertise unique qui réunit ingénierie mécanique de pointe, sensibilité musicale et innovation marine.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Pilier 1 : Mobilité -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-blue-500/50 transition-colors flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-yamaha-blue/30 text-blue-300 flex items-center justify-center mb-6">
+            <i data-lucide="gauge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Mobilité</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+            Motos Hyper Naked, sportives R-Series et scooters urbains MAX conçus pour offrir agilité, couple et sensations pures au quotidien comme sur circuit.
+          </p>
+          <button onclick="filterByCategory('Motos & Scooters'); document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-white transition-colors">
+            <span>Voir les véhicules</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Pilier 2 : Musique -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-blue-500/50 transition-colors flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-yamaha-blue/30 text-blue-300 flex items-center justify-center mb-6">
+            <i data-lucide="music" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Musique</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+            Pianos numériques, guitares acoustiques, batteries électroniques et synthétiseurs choisis par les étudiants, passionnés et musiciens de scène.
+          </p>
+          <button onclick="filterByCategory('Instruments'); document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-white transition-colors">
+            <span>Explorer les instruments</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Pilier 3 : Audio & Marine -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-blue-500/50 transition-colors flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-yamaha-blue/30 text-blue-300 flex items-center justify-center mb-6">
+            <i data-lucide="waves" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Audio & Marine</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">
+            Systèmes Home Cinéma True X, casques Hi-Fi immersifs, sonorisation professionnelle et moteurs hors-bord reconnus mondialement pour leur fiabilité.
+          </p>
+          <button onclick="filterByCategory('Audio & Hi-Fi'); document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-white transition-colors">
+            <span>Découvrir l'audio</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section À propos -->
+  <section id="apropos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+    <div class="bg-white rounded-3xl border border-gray-200 p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-sm">
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-yamaha-carbon">
+          <img
+            src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=900&q=80"
+            alt="Piano Yamaha"
+            onerror="this.src='https://placehold.co/600x450/111827/FFFFFF?text=KANDO+YAMAHA'"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-5">
+        <span class="text-yamaha-blue text-xs font-extrabold uppercase tracking-[0.2em]">À propos de Yamaha</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-yamaha-carbon">L'émotion « Kando » au cœur de chaque création</h2>
+        <p class="text-gray-600 leading-relaxed">
+          Depuis plus d'un siècle, Yamaha conçoit des produits capables de susciter le <em>Kando</em> — cette émotion profonde mêlant satisfaction intense et enthousiasme face à un objet d'exception.
+        </p>
+        <p class="text-gray-600 leading-relaxed">
+          Que vous preniez la route au guidon d'une MT-07, composiez sur un MODX+ ou naviguiez avec un moteur hors-bord F150, vous profitez du même niveau d'exigence et de fiabilité.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-6 text-sm font-semibold text-yamaha-carbon">
+          <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-yamaha-blue"></i> Produits officiels garantis</span>
+          <span class="flex items-center gap-2"><i data-lucide="truck" class="w-5 h-5 text-yamaha-blue"></i> Livraison sécurisée</span>
+          <span class="flex items-center gap-2"><i data-lucide="headphones" class="w-5 h-5 text-yamaha-blue"></i> Support technique dédié</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pied de page & Newsletter -->
+  <footer id="contact" class="bg-yamaha-dark text-white pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Marque -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-yamaha-blue flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 3v18M12 12l7.5-4.5M12 12l-7.5-4.5" />
+              </svg>
+            </div>
+            <span class="font-black text-lg tracking-[0.15em] uppercase">Yamaha Store</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
+            Boutique e-commerce dédiée aux univers Yamaha : motos, scooters, instruments de musique, systèmes audio Hi-Fi et nautisme.
+          </p>
+        </div>
+
+        <!-- Catégories -->
+        <div class="lg:col-span-2 space-y-3 text-sm">
+          <h4 class="font-bold uppercase tracking-wider text-xs text-gray-300">Catégories</h4>
+          <ul class="space-y-2.5 text-gray-400">
+            <li><a href="#catalogue" onclick="filterByCategory('Motos & Scooters')" class="hover:text-white transition-colors">Motos & Scooters</a></li>
+            <li><a href="#catalogue" onclick="filterByCategory('Instruments')" class="hover:text-white transition-colors">Instruments</a></li>
+            <li><a href="#catalogue" onclick="filterByCategory('Audio & Hi-Fi')" class="hover:text-white transition-colors">Audio & Hi-Fi</a></li>
+            <li><a href="#catalogue" onclick="filterByCategory('Nautisme & Accessoires')" class="hover:text-white transition-colors">Nautisme & Accessoires</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="lg:col-span-2 space-y-3 text-sm">
+          <h4 class="font-bold uppercase tracking-wider text-xs text-gray-300">Contact</h4>
+          <ul class="space-y-2.5 text-gray-400">
+            <li>contact@yamaha-store.fr</li>
+            <li>+33 1 80 00 20 26</li>
+            <li>Lun–Sam : 9h – 19h</li>
+            <li>France métropolitaine</li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4 space-y-4">
+          <h4 class="font-bold uppercase tracking-wider text-xs text-gray-300">Newsletter Yamaha</h4>
+          <p class="text-sm text-gray-400">Recevez les lancements produits, offres spéciales et invitations aux essais.</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="email"
+              id="newsletterEmail"
+              required
+              placeholder="votre@email.fr"
+              class="flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-blue-400"
+            />
+            <button type="submit" class="bg-yamaha-blue hover:bg-yamaha-light text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors whitespace-nowrap">
+              S'inscrire
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs font-medium text-blue-200 bg-yamaha-blue/40 border border-blue-400/30 px-4 py-2.5 rounded-xl"></p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 Yamaha Store (Démonstration e-commerce). Tous droits réservés.</p>
+        <p>Revs Your Heart.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale de Détails Produit -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-yamaha-dark/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button
+        onclick="closeProductModal()"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-gray-100 text-yamaha-carbon flex items-center justify-center shadow-md border border-gray-200 transition-colors"
+        aria-label="Fermer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modalContent" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Rempli dynamiquement -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Panier -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-yamaha-dark/60 backdrop-blur-xs" onclick="toggleCart(false)"></div>
+
+  <!-- Tiroir de Panier Latéral -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full drawer-transition flex flex-col">
+    <div class="flex items-center justify-between p-6 border-b border-gray-200 bg-yamaha-carbon text-white">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-cart" class="w-5 h-5 text-blue-400"></i>
+        <h2 class="text-lg font-bold">Votre panier</h2>
+        <span id="drawerCartCount" class="text-xs font-extrabold bg-yamaha-blue text-white px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-white/10 text-white" aria-label="Fermer le panier">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Barre de progression livraison offerte -->
+    <div class="px-6 py-4 bg-blue-50/70 border-b border-blue-100">
+      <p id="shippingProgressText" class="text-xs font-medium text-yamaha-carbon mb-2">
+        Livraison offerte dès <strong>250 €</strong> d'achat !
+      </p>
+      <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-blue-100">
+        <div id="shippingProgressBar" class="h-full bg-yamaha-blue transition-all duration-500 rounded-full" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Articles du panier -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50/50">
+      <!-- Rempli dynamiquement -->
+    </div>
+
+    <!-- Résumé & Validation -->
+    <div id="cartFooter" class="p-6 bg-white border-t border-gray-200 space-y-4">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-gray-600">
+          <span>Sous-total</span>
+          <span id="cartSubtotal" class="font-semibold text-yamaha-carbon">0 €</span>
+        </div>
+        <div class="flex justify-between text-gray-600">
+          <span>Livraison estimée</span>
+          <span id="cartShipping" class="font-semibold text-yamaha-carbon">—</span>
+        </div>
+        <div class="flex justify-between text-base font-black text-yamaha-carbon pt-2 border-t border-gray-200">
+          <span>Total TTC</span>
+          <span id="cartTotal">0 €</span>
+        </div>
+      </div>
+
+      <button
+        onclick="simulateCheckout()"
+        class="w-full bg-yamaha-blue hover:bg-yamaha-light text-white font-bold py-3.5 rounded-full transition-colors flex items-center justify-center gap-2 shadow-lg shadow-yamaha-blue/25"
+      >
+        <span>Valider la commande</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none"></div>
+
+  <!-- Script applicatif -->
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Yamaha MT-07 Pure",
+        category: "Motos & Scooters",
+        price: 7599,
+        popularity: 99,
+        stock: "En stock (Concession)",
+        inStock: true,
+        badge: "Best-seller",
+        image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+        description: "Le roadster iconique Hyper Naked animé par le célèbre bicylindre CP2 de 689 cm³. Agile, joueuse et dotée d'un couple explosif à bas et mi-régime.",
+        specs: ["Moteur : Bicylindre CP2 689 cm³", "Puissance : 73,4 ch (permis A2 dispo)", "Poids tous pleins faits : 184 kg", "Écran LCD inversé + éclairage LED"]
+      },
+      {
+        id: 2,
+        name: "Scooter XMAX 300 Tech MAX",
+        category: "Motos & Scooters",
+        price: 6999,
+        popularity: 94,
+        stock: "En stock",
+        inStock: true,
+        badge: "Populaire",
+        image: "https://images.unsplash.com/photo-1625043484550-df60256f6ea5?auto=format&fit=crop&w=800&q=80",
+        description: "Le scooter sportif de référence alliant navigation Garmin embarquée, double écran TFT et motorisation Blue Core 300 cm³ économique et dynamique.",
+        specs: ["Moteur : Monocylindre Blue Core 292 cm³", "Navigation : Garmin intégré sur écran TFT", "Système : Contrôle de traction (TCS)", "Coffre : 2 casques intégraux"]
+      },
+      {
+        id: 3,
+        name: "Piano numérique P-225",
+        category: "Instruments",
+        price: 689,
+        popularity: 96,
+        stock: "En stock",
+        inStock: true,
+        badge: "Nouveau",
+        image: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80",
+        description: "Compact et élégant, le P-225 restitue le son du prestigieux piano à queue de concert CFX avec le nouveau clavier lesté GHC (Graded Hammer Compact).",
+        specs: ["Clavier : 88 touches lestées GHC", "Sonorités : Échantillonnage Yamaha CFX", "Polyphonie : 192 notes", "Connectivité : Bluetooth Audio & USB"]
+      },
+      {
+        id: 4,
+        name: "Guitare acoustique FG800",
+        category: "Instruments",
+        price: 259,
+        popularity: 91,
+        stock: "En stock",
+        inStock: true,
+        badge: "Classique",
+        image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80",
+        description: "La guitare folk acoustique la plus populaire au monde, dotée d'une table en épicéa massif et d'un barrage scallopé pour des médiums et graves riches.",
+        specs: ["Table : Épicéa massif", "Dos & éclisses : Nato / Okoumé", "Touche : Noyer", "Diapason : 650 mm"]
+      },
+      {
+        id: 5,
+        name: "Batterie électronique DTX6K-X",
+        category: "Instruments",
+        price: 949,
+        popularity: 88,
+        stock: "En stock",
+        inStock: true,
+        badge: "Pro",
+        image: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80",
+        description: "Un kit compact au réalisme bluffant grâce au pad caisse claire en silicone texturé TCS et aux véritables échantillons enregistrés dans des studios célèbres.",
+        specs: ["Module : DTX-PRO avec Kit Modifier", "Caisse claire : Pad TCS 3 zones", "Cymbales : Hi-Hat, Crash & Ride", "Sorties : USB Audio/MIDI intégré"]
+      },
+      {
+        id: 6,
+        name: "Synthétiseur MODX+",
+        category: "Instruments",
+        price: 1499,
+        popularity: 89,
+        stock: "Stock limité",
+        inStock: true,
+        badge: "Studio",
+        image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80",
+        description: "Un synthétiseur puissant combinant les moteurs AWM2 et FM-X pour les musiciens de scène et producteurs exigeants à la recherche de textures infinies.",
+        specs: ["Moteurs : AWM2 (128 voix) + FM-X (128 voix)", "Mémoire Flash : 1,75 Go interne", "Contrôle : Super Knob programmable", "Interface : Audio USB 4 entrées / 10 sorties"]
+      },
+      {
+        id: 7,
+        name: "Barre de son True X BAR 50A",
+        category: "Audio & Hi-Fi",
+        price: 799,
+        popularity: 90,
+        stock: "En stock",
+        inStock: true,
+        badge: "Dolby Atmos",
+        image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80",
+        description: "Plongez dans un son cinéma True Sound tridimensionnel grâce à la compatibilité Dolby Atmos et au caisson de basses sans fil inclus.",
+        specs: ["Audio : Dolby Atmos + Clear Voice", "Puissance totale : 280 W", "Connectique : HDMI eARC, AirPlay 2, Spotify", "Extension : Compatible enceintes True X"]
+      },
+      {
+        id: 8,
+        name: "Casque audio YH-L700A",
+        category: "Audio & Hi-Fi",
+        price: 499,
+        popularity: 87,
+        stock: "En stock",
+        inStock: true,
+        badge: "Hi-Fi",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+        description: "Casque sans fil haut de gamme avec son 3D Sound Field, réduction active de bruit avancée et suivi de tête pour une immersion totale.",
+        specs: ["Autonomie : Jusqu'à 34 heures", "Audio : 3D Sound Field + Listening Care", "ANC : Réduction de bruit adaptative", "Codecs : aptX Adaptive, AAC, SBC"]
+      },
+      {
+        id: 9,
+        name: "Enceinte active DXR12mkII",
+        category: "Audio & Hi-Fi",
+        price: 749,
+        popularity: 85,
+        stock: "En stock",
+        inStock: true,
+        badge: "Scène",
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+        description: "Enceinte amplifiée de sonorisation professionnelle développant 1100 W avec une clarté remarquable et un niveau de pression sonore élevé.",
+        specs: ["Puissance : 1100 W dynamique Classe D", "SPL max : 134 dB", "Haut-parleur : Woofer 12\" + moteur 1,75\"", "Mixeur : 3 canaux intégré"]
+      },
+      {
+        id: 10,
+        name: "Moteur hors-bord F150",
+        category: "Nautisme & Accessoires",
+        price: 15900,
+        popularity: 84,
+        stock: "Sur commande",
+        inStock: true,
+        badge: "Marine",
+        image: "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=800&q=80",
+        description: "La référence absolue en 150 ch 4 temps. Reconnue pour sa longévité, sa sobriété en carburant et sa puissance linéaire en mer.",
+        specs: ["Puissance : 150 ch (110,3 kW)", "Architecture : 4 cylindres en ligne DOHC", "Cylindrée : 2 785 cm³", "Injection : EFI multipoint électronique"]
+      },
+      {
+        id: 11,
+        name: "Casque moto racing Yamaha",
+        category: "Nautisme & Accessoires",
+        price: 389,
+        popularity: 92,
+        stock: "En stock",
+        inStock: true,
+        badge: "Racing",
+        image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80",
+        description: "Casque intégral aérodynamique aux couleurs Racing Blue, coque en fibres composites légères, homologation ECE 22.06 et écran anti-buée Pinlock.",
+        specs: ["Coque : Fibres composites tri-matériaux", "Homologation : ECE 22.06", "Visière : Écran Pinlock inclus", "Poids : 1 350 g (+/- 50 g)"]
+      },
+      {
+        id: 12,
+        name: "Blouson Yamaha Racing",
+        category: "Nautisme & Accessoires",
+        price: 229,
+        popularity: 93,
+        stock: "En stock",
+        inStock: true,
+        badge: "Officiel",
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+        description: "Blouson moto textile toutes saisons issu de la collection officielle Paddock Blue, équipé de protections CE épaules/coudes et d'une doublure thermique amovible.",
+        specs: ["Matière : Softshell haute résistance", "Protections : CE niveau 1 épaules & coudes", "Étanchéité : Membrane déperlante", "Tailles : S à XXL"]
+      }
+    ];
+
+    const categories = [
+      "Tous",
+      "Motos & Scooters",
+      "Instruments",
+      "Audio & Hi-Fi",
+      "Nautisme & Accessoires"
+    ];
+
+    const FREE_SHIPPING_THRESHOLD = 250;
+    const STANDARD_SHIPPING = 14.90;
+
+    let state = {
+      selectedCategory: "Tous",
+      searchQuery: "",
+      sortBy: "popular",
+      cart: []
+    };
+
+    const formatPrice = (price) => {
+      return new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: price % 1 === 0 ? 0 : 2
+      }).format(price);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      setupEvents();
+      lucide.createIcons();
+    });
+
+    function setupEvents() {
+      const searchInput = document.getElementById('searchInput');
+      const searchInputMobile = document.getElementById('searchInputMobile');
+      const sortSelect = document.getElementById('sortSelect');
+      const openCartBtn = document.getElementById('openCartBtn');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const newsletterForm = document.getElementById('newsletterForm');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      const handleSearch = (e) => {
+        state.searchQuery = e.target.value.toLowerCase().trim();
+        searchInput.value = e.target.value;
+        searchInputMobile.value = e.target.value;
+        renderProducts();
+      };
+
+      searchInput.addEventListener('input', handleSearch);
+      searchInputMobile.addEventListener('input', handleSearch);
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      openCartBtn.addEventListener('click', () => toggleCart(true));
+      resetBtn.addEventListener('click', resetAllFilters);
+
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => {
+        l.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.getElementById('productModal').addEventListener('click', (e) => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProductModal();
+          toggleCart(false);
+        }
+      });
+
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value;
+        const feedback = document.getElementById('newsletterFeedback');
+        feedback.textContent = `Merci ! Votre inscription (${email}) à la newsletter Yamaha Store est bien confirmée.`;
+        feedback.classList.remove('hidden');
+        newsletterForm.reset();
+        showToast("Inscription newsletter confirmée !");
+      });
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = categories.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button
+            onclick="filterByCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all border ${
+              active
+                ? 'bg-yamaha-blue text-white border-yamaha-blue shadow-md shadow-yamaha-blue/25'
+                : 'bg-white text-yamaha-carbon border-gray-200 hover:border-yamaha-blue hover:text-yamaha-blue'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(category) {
+      state.selectedCategory = category;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = "Tous";
+      state.searchQuery = "";
+      state.sortBy = "popular";
+      document.getElementById('searchInput').value = "";
+      document.getElementById('searchInputMobile').value = "";
+      document.getElementById('sortSelect').value = "popular";
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      let filtered = products.filter(p => {
+        const matchesCat = state.selectedCategory === "Tous" || p.category === state.selectedCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(state.searchQuery) ||
+          p.category.toLowerCase().includes(state.searchQuery) ||
+          p.description.toLowerCase().includes(state.searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else {
+        filtered.sort((a, b) => b.popularity - a.popularity);
+      }
+
+      const grid = document.getElementById('productsGrid');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultsCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      countEl.textContent = filtered.length;
+      if (state.selectedCategory !== "Tous" || state.searchQuery !== "") {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card bg-white rounded-2xl overflow-hidden border border-gray-200 flex flex-col">
+          <div class="relative aspect-[4/3] bg-gray-100 overflow-hidden cursor-pointer group" onclick="openProductModal(${p.id})">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              onerror="this.src='https://placehold.co/600x450/111827/FFFFFF?text=${encodeURIComponent(p.name)}'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            ${p.badge ? `
+              <span class="absolute top-3 left-3 bg-yamaha-carbon/90 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                ${p.badge}
+              </span>
+            ` : ''}
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-yamaha-blue mb-1">${p.category}</p>
+            <h3 class="text-base font-bold text-yamaha-carbon leading-snug mb-2 cursor-pointer hover:text-yamaha-blue transition-colors" onclick="openProductModal(${p.id})">
+              ${p.name}
+            </h3>
+            <p class="text-xs text-gray-500 line-clamp-2 mb-4">${p.description}</p>
+
+            <div class="mt-auto pt-3 border-t border-gray-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black text-yamaha-carbon">${formatPrice(p.price)}</span>
+                <button onclick="openProductModal(${p.id})" class="text-xs font-semibold text-gray-500 hover:text-yamaha-blue transition-colors underline underline-offset-4">
+                  Détails
+                </button>
+              </div>
+              <button
+                onclick="addToCart(${p.id}, 1)"
+                class="w-full bg-yamaha-carbon hover:bg-yamaha-blue text-white py-2.5 rounded-full text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Ajouter au panier</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Modale produit avec sélecteur de quantité
+    let modalQty = 1;
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      modalQty = 1;
+
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('modalContent');
+
+      content.innerHTML = `
+        <div class="aspect-square md:aspect-auto bg-gray-100 overflow-hidden md:rounded-l-3xl">
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            onerror="this.src='https://placehold.co/600x600/111827/FFFFFF?text=${encodeURIComponent(p.name)}'"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-yamaha-blue">${p.category}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                ${p.stock}
+              </span>
+            </div>
+
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-yamaha-carbon">${p.name}</h2>
+              <p class="text-2xl font-black text-yamaha-blue mt-2">${formatPrice(p.price)}</p>
+            </div>
+
+            <p class="text-sm text-gray-600 leading-relaxed">${p.description}</p>
+
+            <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Caractéristiques principales</h4>
+              <ul class="space-y-2 text-sm text-yamaha-carbon">
+                ${p.specs.map(s => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-yamaha-blue shrink-0 mt-0.5"></i><span>${s}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <!-- Sélecteur de quantité -->
+            <div class="flex items-center justify-between bg-gray-100 rounded-full px-3 py-2 border border-gray-200 sm:w-32 shrink-0">
+              <button onclick="changeModalQty(-1)" class="w-7 h-7 rounded-full hover:bg-white font-bold text-yamaha-carbon">-</button>
+              <span id="modalQtyValue" class="text-sm font-bold w-6 text-center">1</span>
+              <button onclick="changeModalQty(1)" class="w-7 h-7 rounded-full hover:bg-white font-bold text-yamaha-carbon">+</button>
+            </div>
+
+            <button
+              onclick="addToCart(${p.id}, modalQty); closeProductModal();"
+              class="flex-1 bg-yamaha-blue hover:bg-yamaha-light text-white font-bold py-3.5 px-6 rounded-full transition-colors flex items-center justify-center gap-2 shadow-md shadow-yamaha-blue/25"
+            >
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Ajouter au panier</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      const el = document.getElementById('modalQtyValue');
+      if (el) el.textContent = modalQty;
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Panier
+    function addToCart(productId, qty = 1) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        state.cart.push({ ...product, quantity: qty });
+      }
+
+      updateCartUI();
+      showToast(`${product.name} ajouté au panier`);
+    }
+
+    function updateQuantity(productId, delta) {
+      const item = state.cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        state.cart = state.cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const isFree = subtotal >= FREE_SHIPPING_THRESHOLD;
+      const shipping = subtotal === 0 ? 0 : (isFree ? 0 : STANDARD_SHIPPING);
+      const total = subtotal + shipping;
+
+      document.getElementById('cartCountBadge').textContent = totalItems;
+      document.getElementById('drawerCartCount').textContent = totalItems;
+
+      const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('shippingProgressBar').style.width = `${progress}%`;
+      const progressText = document.getElementById('shippingProgressText');
+
+      if (subtotal === 0) {
+        progressText.innerHTML = `Livraison offerte dès <strong>${formatPrice(FREE_SHIPPING_THRESHOLD)}</strong> d'achat !`;
+      } else if (!isFree) {
+        progressText.innerHTML = `Plus que <strong>${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)}</strong> pour la livraison offerte !`;
+      } else {
+        progressText.innerHTML = `🎉 Félicitations ! La <strong>livraison est offerte</strong> sur votre commande.`;
+      }
+
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+      document.getElementById('cartShipping').textContent = subtotal === 0 ? '—' : (shipping === 0 ? 'Offerte' : formatPrice(shipping));
+      document.getElementById('cartTotal').textContent = formatPrice(total);
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('opacity-50', 'pointer-events-none');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-4">
+              <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+            </div>
+            <p class="font-bold text-yamaha-carbon text-lg mb-1">Votre panier est vide</p>
+            <p class="text-sm text-gray-500 mb-6">Ajoutez des produits Yamaha pour commencer.</p>
+            <button onclick="toggleCart(false)" class="bg-yamaha-blue text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-yamaha-light transition-colors">
+              Explorer le catalogue
+            </button>
+          </div>
+        `;
+      } else {
+        footer.classList.remove('opacity-50', 'pointer-events-none');
+        container.innerHTML = state.cart.map(item => `
+          <div class="flex gap-4 bg-white p-3.5 rounded-2xl border border-gray-200 shadow-xs">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              onerror="this.src='https://placehold.co/100x100/111827/FFFFFF?text=Yamaha'"
+              class="w-20 h-20 rounded-xl object-cover shrink-0 bg-gray-100"
+            />
+            <div class="flex-1 flex flex-col justify-between min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-sm text-yamaha-carbon truncate">${item.name}</h4>
+                <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-600 transition-colors" aria-label="Supprimer">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-xs text-gray-500">${formatPrice(item.price)} / unité</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center gap-2 bg-gray-100 rounded-full px-2 py-1 border border-gray-200">
+                  <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full hover:bg-white font-bold text-yamaha-carbon text-sm">-</button>
+                  <span class="text-xs font-bold w-5 text-center">${item.quantity}</span>
+                  <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full hover:bg-white font-bold text-yamaha-carbon text-sm">+</button>
+                </div>
+                <span class="font-bold text-sm text-yamaha-blue">${formatPrice(item.price * item.quantity)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function simulateCheckout() {
+      if (state.cart.length === 0) return;
+
+      const orderRef = 'YM-' + Math.floor(100000 + Math.random() * 900000);
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      state.cart = [];
+      document.getElementById('cartCountBadge').textContent = '0';
+      document.getElementById('drawerCartCount').textContent = '0';
+      document.getElementById('shippingProgressBar').style.width = '100%';
+      footer.classList.add('opacity-50', 'pointer-events-none');
+
+      container.innerHTML = `
+        <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5">
+            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+          </div>
+          <h3 class="text-2xl font-black text-yamaha-carbon mb-2">Commande confirmée !</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            Référence <strong class="text-yamaha-blue">${orderRef}</strong> (simulation).
+          </p>
+          <p class="text-xs text-gray-500 mb-8 max-w-xs">
+            Merci pour votre confiance. Nos équipes préparent votre commande Yamaha dans les plus brefs délais.
+          </p>
+          <button onclick="toggleCart(false); updateCartUI();" class="bg-yamaha-blue text-white px-7 py-3 rounded-full text-sm font-bold hover:bg-yamaha-light transition-colors">
+            Retour à la boutique
+          </button>
+        </div>
+      `;
+      lucide.createIcons();
+      showToast(`Commande ${orderRef} validée !`);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-in bg-yamaha-carbon text-white px-5 py-3 rounded-full shadow-2xl border border-white/15 text-sm font-medium flex items-center gap-2.5';
+      toast.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-blue-400"></i><span>${msg}</span>`;
+      container.innerHTML = '';
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
